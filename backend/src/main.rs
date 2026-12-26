@@ -259,7 +259,10 @@ fn main() {
 
 #[cfg(test)]
 mod tests {
-    use super::{desired_keys, parse_config, shape_axis, Config, ControllerState, A};
+    use super::{
+        desired_keys, parse_config, shape_axis, Config, ControllerState, A, DPAD_DOWN, DPAD_LEFT,
+        DPAD_RIGHT, DPAD_UP,
+    };
 
     #[test]
     fn config_parser_accepts_valid_settings_and_rejects_malformed_values() {
@@ -293,5 +296,52 @@ mod tests {
         let keys = desired_keys(&state, Config::default());
         assert!(keys.contains(&0)); // A
         assert!(keys.contains(&49)); // Space
+    }
+
+    #[test]
+    fn simulated_stick_directions_map_to_wasd() {
+        let config = Config::default();
+        for (left_x, left_y, expected_key) in [
+            (0.0, 1.0, 13), // W
+            (-1.0, 0.0, 0), // A
+            (0.0, -1.0, 1), // S
+            (1.0, 0.0, 2),  // D
+        ] {
+            let state = ControllerState {
+                left_x,
+                left_y,
+                ..ControllerState::default()
+            };
+            assert_eq!(
+                desired_keys(&state, config),
+                [expected_key].into_iter().collect()
+            );
+        }
+    }
+
+    #[test]
+    fn simulated_dpad_directions_map_to_browser_arrow_keys() {
+        for (button, key_code) in [
+            (DPAD_UP, 126),
+            (DPAD_DOWN, 125),
+            (DPAD_LEFT, 123),
+            (DPAD_RIGHT, 124),
+        ] {
+            let state = ControllerState {
+                buttons: button,
+                ..ControllerState::default()
+            };
+            assert!(desired_keys(&state, Config::default()).contains(&key_code));
+        }
+    }
+
+    #[test]
+    fn simulated_centered_stick_stays_inside_deadzone() {
+        let state = ControllerState {
+            left_x: 0.1,
+            left_y: -0.1,
+            ..ControllerState::default()
+        };
+        assert!(desired_keys(&state, Config::default()).is_empty());
     }
 }

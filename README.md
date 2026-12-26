@@ -72,6 +72,10 @@ platform's supported controller configuration or a virtual gamepad solution.
 
 ## Tests
 
+Rust unit tests simulate stick and D-pad inputs, so the mapping can be verified
+without a physical controller. They do not test macOS Accessibility permission
+or real controller discovery.
+
 ```sh
 python3 -m unittest discover -s . -p 'test_*.py' -v
 cargo fmt --manifest-path backend/Cargo.toml -- --check
