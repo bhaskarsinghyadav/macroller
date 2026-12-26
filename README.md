@@ -5,6 +5,14 @@ keyboard and pointer input on macOS. It uses a focused control panel, sensible
 out-of-the-box settings, and optional Pro controls for fine-tuning stick
 response.
 
+## Download
+
+[**Download the complete PadPilot source bundle (.zip)**](https://github.com/bhaskarsinghyadav/macroller/archive/refs/heads/main.zip)
+
+After extracting the ZIP, launch `python3 app.py` from the extracted folder.
+On first launch, PadPilot prepares its Rust backend automatically. This download
+contains the complete app source, not a prebuilt signed macOS installer.
+
 ## Start
 
 Requirements: macOS, Python 3 with Tkinter, and Apple's Xcode Command Line
