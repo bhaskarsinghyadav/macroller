@@ -1,8 +1,9 @@
 # PadPilot
 
-PadPilot maps a supported game controller to keyboard and pointer input on
-macOS. It uses a focused control panel, sensible out-of-the-box settings, and
-optional Pro controls for fine-tuning stick response.
+PadPilot (in the `macroller` repository) maps a supported game controller to
+keyboard and pointer input on macOS. It uses a focused control panel, sensible
+out-of-the-box settings, and optional Pro controls for fine-tuning stick
+response.
 
 ## Start
 
