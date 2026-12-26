@@ -1,0 +1,25 @@
+name: Test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Test Python app
+        run: python3 -m unittest discover -s . -p 'test_*.py' -v
+      - name: Check Rust formatting
+        run: cargo fmt --manifest-path backend/Cargo.toml -- --check
+      - name: Test and build Rust backend
+        run: |
+          cargo test --manifest-path backend/Cargo.toml
+          cargo build --manifest-path backend/Cargo.toml
+      - name: Compile native bridge
+        run: clang -fobjc-arc -Wall -Wextra -c native/controller_bridge.m -o /tmp/controller_bridge.o
